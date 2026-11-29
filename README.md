@@ -69,5 +69,3 @@ RGPV_StudyApp/
 ---
 
 
-- **Install as PWA:** Open your deployed `https://` URL in Chrome (Android or Desktop) and select **Install App / Add to Home Screen**. All app files cache automatically for offline revision.
-- **Build an Android `.apk`:** Follow [BUILD_ANDROID_APK.md](./BUILD_ANDROID_APK.md) using Capacitor and Android Studio.
