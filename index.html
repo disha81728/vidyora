@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050303">
+  <meta name="description" content="RGPV 5th Semester Complete Study Platform — TOC, DBMS, Cyber Security, IWT, Linux">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>RGPV Study — 5th Sem CSE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-ring"></div>
+  <p>{ INITIALIZING RGPV_5TH_SEM }<span class="eyebrow-cursor">_</span></p>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- FLOATING GLASS NAV BAR -->
+<div class="glass-nav-wrap">
+  <header class="glass-nav">
+    <button class="brand-link" onclick="navigate('dashboard')">
+      <span class="brand-emblem" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+          <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#ea2845" stroke-width="2"/>
+          <path d="M18 9L26 13.6V22.4L18 27L10 22.4V13.6L18 9Z" fill="#ea2845"/>
+          <circle cx="18" cy="18" r="2.8" fill="#050303"/>
+        </svg>
+      </span>
+      <span>
+        RGPV Study
+        <span class="brand-sub">{ CSE · 5TH SEM }</span>
+      </span>
+    </button>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <button class="nav-link-btn active" data-page="dashboard" onclick="navigate('dashboard')">Overview</button>
+      <button class="nav-link-btn" data-page="notes" onclick="navigate('notes')">Notes</button>
+      <button class="nav-link-btn" data-page="mindmaps" onclick="navigate('mindmaps')">Visuals</button>
+      <button class="nav-link-btn" data-page="verifier" onclick="navigate('verifier')">Verifier</button>
+      <button class="nav-link-btn" data-page="playground" onclick="navigate('playground')">Lab</button>
+      <button class="nav-link-btn" data-page="pyq" onclick="navigate('pyq')">PYQs</button>
+
+      <div class="nav-dropdown" id="tools-dropdown">
+        <button class="nav-link-btn" id="tools-dropdown-btn" onclick="toggleToolsMenu(event)">
+          Tools
+          <span class="due-pill" id="fc-due-badge" style="display:none">0</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="tools-menu" id="tools-menu">
+          <button class="tools-menu-item" onclick="navigate('flashcards');closeToolsMenu()">
+            <div>🃏 Flashcards (SRS)<span class="tools-menu-sub">Spaced repetition deck</span></div>
+          </button>
+          <button class="tools-menu-item" onclick="navigate('quiz');closeToolsMenu()">
+            <div>🧪 Subject Quizzes<span class="tools-menu-sub">40 MCQ exam tests</span></div>
+          </button>
+          <button class="tools-menu-item" onclick="navigate('tricks');closeToolsMenu()">
+            <div>🧠 Memory Tricks<span class="tools-menu-sub">23 mnemonics &amp; shortcuts</span></div>
+          </button>
+          <button class="tools-menu-item" onclick="navigate('progress');closeToolsMenu()">
+            <div>✅ Progress Tracker<span class="tools-menu-sub">44 core syllabus topics</span></div>
+          </button>
+          <button class="tools-menu-item" onclick="navigate('analytics');closeToolsMenu()">
+            <div>📊 Analytics &amp; Backup<span class="tools-menu-sub">Radar + weak spots</span></div>
+          </button>
+          <button class="tools-menu-item" onclick="navigate('timer');closeToolsMenu()">
+            <div>⏱ Pomodoro Timer<span class="tools-menu-sub">25 / 5 / 15 min cycles</span></div>
+          </button>
+          <button class="tools-menu-item" onclick="navigate('countdown');closeToolsMenu()">
+            <div>⏳ Exam Countdown<span class="tools-menu-sub">Track days to paper</span></div>
+          </button>
+          <button class="tools-menu-item" onclick="navigate('personal');closeToolsMenu()">
+            <div>📝 My Notes<span class="tools-menu-sub">Personal scratchpad</span></div>
+          </button>
+          <button class="tools-menu-item" onclick="navigate('bookmarks');closeToolsMenu()">
+            <div>🔖 Bookmarks<span class="tools-menu-sub">Pinned units &amp; PYQs</span></div>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="nav-right">
+      <div class="search-bar">
+        <span style="color:var(--pewter);font-size:12px">⌘</span>
+        <input type="text" id="search-input" placeholder="{ SEARCH }_">
+      </div>
+      <button class="btn-icon" id="theme-toggle" title="Toggle theme">☀️</button>
+      <button class="btn-icon mobile-toggle" id="mobile-nav-toggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+</div>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-drawer" id="mobile-drawer">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <span class="eyebrow" style="margin:0">{ NAVIGATION }_</span>
+    <button class="btn-icon" onclick="toggleMobileDrawer(false)">✕</button>
+  </div>
+  <button class="btn btn-ghost" onclick="navigate('dashboard')">🏠 Overview</button>
+  <button class="btn btn-ghost" onclick="navigate('notes')">📖 Detailed Notes (82 Topics)</button>
+  <button class="btn btn-ghost" onclick="navigate('mindmaps')">🗺️ Mind Maps &amp; Visuals</button>
+  <button class="btn btn-ghost" onclick="navigate('verifier')">🔍 Answer Rechecker Lab</button>
+  <button class="btn btn-ghost" onclick="navigate('playground')">💻 IWT &amp; Linux Code Lab</button>
+  <button class="btn btn-ghost" onclick="navigate('pyq')">📋 PYQ Bank + Model Answers</button>
+  <button class="btn btn-ghost" onclick="navigate('flashcards')">🃏 Flashcards (SRS)</button>
+  <button class="btn btn-ghost" onclick="navigate('quiz')">🧪 Subject Quizzes</button>
+  <button class="btn btn-ghost" onclick="navigate('tricks')">🧠 Memory Tricks</button>
+  <button class="btn btn-ghost" onclick="navigate('progress')">✅ Progress Tracker</button>
+  <button class="btn btn-ghost" onclick="navigate('analytics')">📊 Analytics &amp; Backup</button>
+  <button class="btn btn-ghost" onclick="navigate('timer')">⏱ Pomodoro Timer</button>
+  <button class="btn btn-ghost" onclick="navigate('countdown')">⏳ Exam Countdown</button>
+  <button class="btn btn-ghost" onclick="navigate('personal')">📝 My Notes</button>
+  <button class="btn btn-ghost" onclick="navigate('bookmarks')">🔖 Bookmarks</button>
+</div>
+
+<!-- MAIN STAGE -->
+<main class="stage-main">
+
+  <!-- ==================== DASHBOARD (NestJS Stage) ==================== -->
+  <section class="page active" id="page-dashboard">
+
+    <!-- 1. Crimson Glow Hero Frame -->
+    <div class="hero-outer">
+      <div class="hero-frame">
+        <canvas class="hero-stars" id="heroStars"></canvas>
+        <div class="hero-inner">
+          <span class="eyebrow">{ RGPV · CSE 5TH SEMESTER }<span class="eyebrow-cursor">_</span></span>
+          <h1 class="hero-display">Master 5th Sem.<br>Score Without Doubt.</h1>
+          <p class="hero-subline">
+            A complete, offline-ready study system for TOC, DBMS, Cyber Security, IWT &amp; Linux — uniting Shivani-grade notes, interactive mind maps, exam answer verifiers, and live code labs.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-bone btn-lg" onclick="navigate('notes')">Start Studying</button>
+            <button class="btn btn-text-ghost btn-lg" onclick="navigate('verifier')">▶ Recheck Answers</button>
+          </div>
+        </div>
+        <div class="hero-meta-row">
+          <span>{ 5 SUBJECTS · 25 UNITS · 82 TOPICS }</span>
+          <span>40 PYQ MODEL ANSWERS · 10 PNG VISUALS · SM-2 SRS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 5-Column Hairline Subject Grid -->
+    <div class="container-1280 section-block">
+      <span class="eyebrow">{ 01 · CURRICULUM MATRIX }<span class="eyebrow-cursor">_</span></span>
+      <div class="split-statement">
+        <h2>Five core subjects inside one structured workspace.</h2>
+        <p>Select any subject cell below to launch its unit-by-unit textbook explanations, worked numericals, mind maps, or exam quizzes.</p>
+      </div>
+      <div class="subject-cards" id="subject-cards"></div>
+    </div>
+
+    <!-- 3. Fanned Feature Cards -->
+    <div class="container-1280 section-block">
+      <span class="eyebrow">{ 02 · BUILT FOR RETENTION }<span class="eyebrow-cursor">_</span></span>
+      <div class="split-statement">
+        <h2>Understand deeply, verify every step, remember longer.</h2>
+        <p>Every tool is engineered around how RGPV exams actually test you: diagrams, conversions, normal forms, RSA math, SQL, and shell scripts.</p>
+      </div>
+      <div class="fan-grid">
+        <div class="fan-card" onclick="navigate('mindmaps')">
+          <div class="fan-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5">
+              <circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/>
+              <path d="M9.5 10.5L6.5 7.5M14.5 10.5L17.5 7.5M9.5 13.5L6.5 16.5M14.5 13.5L17.5 16.5"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Interactive Mind Maps</h3>
+            <p>Clickable unit branches plus 10 downloadable PNG visual diagrams for fast visual recall.</p>
+          </div>
+        </div>
+
+        <div class="fan-card" onclick="navigate('verifier')">
+          <div class="fan-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ea2845" stroke-width="1.6">
+              <path d="M12 3L4 7V12C4 16.97 7.42 21.58 12 22.8C16.58 21.58 20 16.97 20 12V7L12 3Z"/>
+              <path d="M9 12.5L11 14.5L15.5 10" stroke="#ffffff"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Answer Rechecker</h3>
+            <p>Verify DFA traces, CNF/GNF rules, DBMS closures, precedence graphs, RSA &amp; chmod live.</p>
+          </div>
+        </div>
+
+        <div class="fan-card" onclick="navigate('flashcards')">
+          <div class="fan-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a5d6ff" stroke-width="1.5">
+              <rect x="4" y="6" width="14" height="14" rx="3"/><path d="M8 3H19C20.1 3 21 3.9 21 5V16"/>
+            </svg>
+          </div>
+          <div>
+            <h3>SM-2 Spaced Repetition</h3>
+            <p>Smart flashcard scheduling resurfaces hard mnemonics today and spaces mastered ones out.</p>
+          </div>
+        </div>
+
+        <div class="fan-card" onclick="navigate('playground')">
+          <div class="fan-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffa657" stroke-width="1.5">
+              <polyline points="8 9 4 12 8 15"/><polyline points="16 9 20 12 16 15"/><line x1="13" y1="7" x2="11" y2="17"/>
+            </svg>
+          </div>
+          <div>
+            <h3>IWT &amp; Linux Lab</h3>
+            <p>Live HTML/CSS/JS sandbox plus virtual Linux terminal with pipes, grep, sed, awk &amp; bash.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Product Showcase Frame (Syntax & Preview Window) -->
+    <div class="showcase-wrap section-block">
+      <div class="showcase-frame">
+        <div class="showcase-head">
+          <span class="eyebrow">{ 03 · WORKSPACE ARCHITECTURE }<span class="eyebrow-cursor">_</span></span>
+          <h2>Inspect, practice &amp; validate.</h2>
+          <p>Switch tabs below to preview how notes, mathematical verifiers, and syntax labs work side-by-side.</p>
+        </div>
+
+        <div class="showcase-window">
+          <div class="showcase-window-bar">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <span class="eyebrow" style="margin:0" id="showcase-win-label">{ SHIVANI_NOTES.TS }</span>
+            <button class="chip" id="showcase-open-btn" onclick="navigate('notes')">Open Tool →</button>
+          </div>
+          <div class="showcase-window-body" id="showcase-win-body">
+            <pre class="syntax-code"><span class="tok-kw">const</span> <span class="tok-fn">studyUnit</span> = <span class="tok-kw">async</span> (subject) =&gt; {
+  <span class="tok-kw">const</span> notes = <span class="tok-fn">loadShivaniTopics</span>(<span class="tok-str">'CS-501: TOC'</span>);
+  <span class="tok-kw">const</span> trace = <span class="tok-fn">verifyDFA</span>(<span class="tok-str">'divisible_by_3'</span>, <span class="tok-str">'110'</span>);
+  <span class="tok-kw">return</span> { topics: <span class="tok-str">'82/82'</span>, verified: trace.accepted };
+};</pre>
+            <div>
+              <span class="eyebrow">{ STEP-BY-STEP CLARITY }_</span>
+              <h3 style="font-size:24px;margin-bottom:10px">Textbook Depth, Not Snippets</h3>
+              <p style="color:var(--pewter);margin-bottom:20px">Every single RGPV syllabus topic has its own page with definitions, tables, worked numericals, and self-checks.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-bone" onclick="navigate('notes')">Read Notes</button>
+                <button class="btn btn-ash" onclick="navigate('pyq')">40 PYQ Answers</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-tabs-strip">
+          <button class="showcase-tab active" onclick="switchShowcase(0)">
+            <span class="showcase-tab-title">01. Shivani Notes</span>
+            <div class="showcase-tab-track"><div class="showcase-tab-track-fill"></div></div>
+          </button>
+          <button class="showcase-tab" onclick="switchShowcase(1)">
+            <span class="showcase-tab-title">02. Answer Verifier</span>
+            <div class="showcase-tab-track"><div class="showcase-tab-track-fill"></div></div>
+          </button>
+          <button class="showcase-tab" onclick="switchShowcase(2)">
+            <span class="showcase-tab-title">03. IWT &amp; Linux Lab</span>
+            <div class="showcase-tab-track"><div class="showcase-tab-track-fill"></div></div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Crimson Stats Band -->
+    <div class="section-block">
+      <div class="stats-band">
+        <div class="stats-band-top">
+          <div>
+            <span class="eyebrow" style="color:rgba(255,255,255,0.8)">{ LIVE PREPARATION TELEMETRY }_</span>
+            <div class="stats-statement">Every topic tracked. Every weak spot exposed.</div>
+          </div>
+          <div class="stats-hero-fig">
+            <div class="stats-hero-num" id="stat-topics">0/44</div>
+            <div class="stats-sub-label">SYLLABUS TOPICS COMPLETED</div>
+          </div>
+        </div>
+        <div class="stats-sub-row">
+          <div>
+            <div class="stats-sub-num" id="stat-quizzes">0</div>
+            <div class="stats-sub-label">QUIZZES COMPLETED</div>
+          </div>
+          <div>
+            <div class="stats-sub-num" id="stat-score">0%</div>
+            <div class="stats-sub-label">AVG BEST QUIZ SCORE</div>
+          </div>
+          <div>
+            <div class="stats-sub-num" id="stat-due">0</div>
+            <div class="stats-sub-label">FLASHCARDS DUE NOW</div>
+          </div>
+          <div>
+            <div class="stats-sub-num" id="stat-sessions">0</div>
+            <div class="stats-sub-label">POMODORO SESSIONS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Hairline 3-Column Study Tools Grid -->
+    <div class="container-1280 section-block">
+      <span class="eyebrow">{ 04 · COMPLETE TOOLKIT }<span class="eyebrow-cursor">_</span></span>
+      <div class="split-statement">
+        <h2>Everything you need before entering the exam hall.</h2>
+        <p>All tools run 100% locally in your browser or Android PWA — zero login, zero ads, instant backup.</p>
+      </div>
+      <div class="service-grid">
+        <button class="service-cell" onclick="navigate('pyq')">
+          <div class="service-cell-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          </div>
+          <div><h3>PYQ Bank + Model Answers</h3><p>40 repeated RGPV questions with hints and full 7/10-mark answers.</p></div>
+        </button>
+        <button class="service-cell" onclick="navigate('quiz')">
+          <div class="service-cell-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.9.4-1 .9-1 1.7"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg>
+          </div>
+          <div><h3>Interactive Quizzes</h3><p>8 timed-style MCQs per subject with instant explanations (keys 1–4).</p></div>
+        </button>
+        <button class="service-cell" onclick="navigate('tricks')">
+          <div class="service-cell-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18.4 5.6l-2.1 2.1M21 12h-3"/><path d="M9 18h6M10 21h4M8 14a4 4 0 1 1 8 0c0 1.4-.8 2.2-1.5 3h-5c-.7-.8-1.5-1.6-1.5-3Z"/></svg>
+          </div>
+          <div><h3>Memory Tricks &amp; Shortcuts</h3><p>23 battle-tested mnemonics: ECI, RAT, HKSA, My Big Purple Cat.</p></div>
+        </button>
+        <button class="service-cell" onclick="navigate('progress')">
+          <div class="service-cell-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+          </div>
+          <div><h3>Syllabus Checklist</h3><p>Track all 44 core syllabus milestones across all 5 subjects.</p></div>
+        </button>
+        <button class="service-cell" onclick="navigate('analytics')">
+          <div class="service-cell-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg>
+          </div>
+          <div><h3>Analytics &amp; JSON Backup</h3><p>5-subject mastery radar, weak area detector &amp; device sync backup.</p></div>
+        </button>
+        <button class="service-cell" onclick="navigate('timer')">
+          <div class="service-cell-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 3h6"/></svg>
+          </div>
+          <div><h3>Pomodoro Focus Timer</h3><p>25/5/15 min focused intervals with automatic session logging.</p></div>
+        </button>
+        <button class="service-cell" onclick="navigate('countdown')">
+          <div class="service-cell-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          </div>
+          <div><h3>Exam Countdown</h3><p>Live days/hours/minutes clock ticking down to your RGPV exam.</p></div>
+        </button>
+        <button class="service-cell" onclick="navigate('personal')">
+          <div class="service-cell-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <div><h3>My Personal Notes</h3><p>Write, edit and save your own exam formulas and quick reminders.</p></div>
+        </button>
+        <button class="service-cell" onclick="navigate('bookmarks')">
+          <div class="service-cell-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h12v17l-6-4-6 4V4Z"/></svg>
+          </div>
+          <div><h3>Saved Bookmarks</h3><p>Instant access to starred notes topics and tricky PYQs.</p></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- 7. Grain Slab Footer -->
+    <footer class="grain-footer">
+      <div class="footer-cli-banner">rgpv study --sem 5 --all-subjects</div>
+      <div class="footer-split">
+        <div>
+          <span class="eyebrow">{ SET EXAM TARGET }_</span>
+          <p style="color:var(--pewter);margin-bottom:16px;font-size:13px">Set your upcoming RGPV exam date right here to activate the live countdown.</p>
+          <div class="pill-field">
+            <input type="date" id="footer-exam-date" aria-label="Exam Date">
+            <button class="pill-field-btn" onclick="setQuickExamDate()">Set Date</button>
+          </div>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>{ SUBJECTS }</h4>
+            <button onclick="navigate('notes',{subject:'toc'})">TOC · CS-501</button>
+            <button onclick="navigate('notes',{subject:'dbms'})">DBMS · CS-502</button>
+            <button onclick="navigate('notes',{subject:'cyber'})">Cyber · CS-503</button>
+            <button onclick="navigate('notes',{subject:'iwt'})">IWT · CS-504</button>
+            <button onclick="navigate('notes',{subject:'linux'})">Linux · CS-505</button>
+          </div>
+          <div class="footer-col">
+            <h4>{ STUDY }</h4>
+            <button onclick="navigate('notes')">Shivani Notes</button>
+            <button onclick="navigate('mindmaps')">Mind Maps</button>
+            <button onclick="navigate('flashcards')">Flashcards SRS</button>
+            <button onclick="navigate('tricks')">Memory Tricks</button>
+          </div>
+          <div class="footer-col">
+            <h4>{ PRACTICE }</h4>
+            <button onclick="navigate('verifier')">Answer Verifier</button>
+            <button onclick="navigate('playground')">IWT &amp; Linux Lab</button>
+            <button onclick="navigate('pyq')">PYQ Model Answers</button>
+            <button onclick="navigate('quiz')">MCQ Quizzes</button>
+          </div>
+          <div class="footer-col">
+            <h4>{ UTILITIES }</h4>
+            <button onclick="navigate('progress')">Progress Tracker</button>
+            <button onclick="navigate('analytics')">Analytics &amp; Backup</button>
+            <button onclick="navigate('timer')">Pomodoro Timer</button>
+            <button onclick="navigate('personal')">Personal Notes</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </section>
+
+  <!-- ==================== NOTES ==================== -->
+  <section class="page" id="page-notes">
+    <div class="page-header">
+      <span class="eyebrow">{ SHIVANI · TOPIC-BY-TOPIC NOTES }<span class="eyebrow-cursor">_</span></span>
+      <h1>Detailed Syllabus Notes</h1>
+      <p>Every unit broken down topic-by-topic with worked examples, diagrams, and exam self-checks.</p>
+    </div>
+    <div class="subject-tabs" id="notes-subject-tabs"></div>
+    <div class="notes-layout">
+      <div class="units-list" id="unit-list"></div>
+      <div class="note-content" id="note-display"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MIND MAPS & VISUALS ==================== -->
+  <section class="page" id="page-mindmaps">
+    <div class="page-header">
+      <span class="eyebrow">{ VISUAL MEMORY ARCHITECTURE }<span class="eyebrow-cursor">_</span></span>
+      <h1>Interactive Mind Maps &amp; Visual Cards</h1>
+      <p>Click any unit node on the mind map for a concise summary, or save visual diagrams as PNG images.</p>
+    </div>
+    <div class="subject-tabs" id="mindmap-subject-tabs"></div>
+
+    <div class="mindmap-toolbar">
+      <div class="section-title">Interactive Unit Map</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ash" onclick="zoomMindMap(-0.15)">➖ Zoom Out</button>
+        <button class="btn btn-ash" onclick="zoomMindMap(0)">100%</button>
+        <button class="btn btn-ash" onclick="zoomMindMap(0.15)">➕ Zoom In</button>
+      </div>
+    </div>
+
+    <div class="mindmap-container" id="mindmap-canvas"></div>
+    <div class="mindmap-detail" id="mindmap-detail"></div>
+
+    <div class="section-header" style="margin-top:36px">
+      <div class="section-title">Image-Processed Visual Memory Aids</div>
+    </div>
+    <div class="visual-grid" id="visual-memory-grid"></div>
+  </section>
+
+  <!-- ==================== FLASHCARDS (SM-2 SRS) ==================== -->
+  <section class="page" id="page-flashcards">
+    <div class="page-header">
+      <span class="eyebrow">{ SM-2 SPACED REPETITION }<span class="eyebrow-cursor">_</span></span>
+      <h1>Flashcards &amp; Active Recall</h1>
+      <p>Click card or press Space to flip, Arrow keys to step. Rate difficulty to schedule future reviews.</p>
+    </div>
+    <div class="subject-tabs" id="fc-subject-tabs"></div>
+    <div class="flashcard-controls">
+      <div class="flashcard-counter" id="fc-counter">Card 1 of 34</div>
+      <div id="fc-subject-badge" style="font-size:12px;color:var(--pewter)"></div>
+      <button class="btn btn-ash" id="fc-due-toggle" onclick="toggleDueOnlyMode()">📅 Due Only: OFF</button>
+      <button class="btn btn-ash" onclick="shuffleFlashcards()">🔀 Shuffle</button>
+    </div>
+
+    <div class="flashcard-container">
+      <div class="flashcard" id="flashcard">
+        <div class="card-face card-front">
+          <div class="card-label">{ QUESTION — CLICK OR SPACE TO FLIP }_</div>
+          <div class="card-question"></div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-label">{ ANSWER }_</div>
+          <div class="card-answer"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard-nav">
+      <button class="btn btn-ash" onclick="nextCard(-1)">← Prev</button>
+      <button class="btn btn-bone" onclick="flipCard()">🔄 Flip Card</button>
+      <button class="btn btn-ash" onclick="nextCard(1)">Next →</button>
+    </div>
+
+    <div class="flashcard-rating">
+      <button class="rating-btn" id="srs-btn-hard" style="color:var(--coral)" onclick="rateCard('hard')">❌ Hard (Today)</button>
+      <button class="rating-btn" id="srs-btn-medium" style="color:var(--amber)" onclick="rateCard('medium')">😅 Getting there (1d)</button>
+      <button class="rating-btn" id="srs-btn-easy" style="color:var(--frost)" onclick="rateCard('easy')">✅ Got it! (3d)</button>
+    </div>
+  </section>
+
+  <!-- ==================== QUIZ ==================== -->
+  <section class="page" id="page-quiz">
+    <div class="page-header">
+      <span class="eyebrow">{ EXAM PRACTICE · 40 MCQS }<span class="eyebrow-cursor">_</span></span>
+      <h1>Subject MCQ Quizzes</h1>
+      <p>Test your mastery across all 5 subjects with instant explanations (keys 1–4 supported).</p>
+    </div>
+    <div class="subject-tabs" id="quiz-subject-tabs"></div>
+
+    <div class="quiz-header">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-progress" style="width:0%"></div></div>
+      <div class="quiz-score-badge">Score: <span id="quiz-score-display">0/8</span></div>
+    </div>
+
+    <div id="quiz-question-area">
+      <div class="question-card">
+        <div class="question-num" id="quiz-q-num">Question 1 of 8</div>
+        <div class="question-text" id="quiz-question-text"></div>
+        <div class="options" id="quiz-options"></div>
+        <div class="explanation" id="quiz-explanation"></div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-bone" id="quiz-next-btn" style="display:none" onclick="nextQuestion()">Next Question →</button>
+      </div>
+    </div>
+    <div id="quiz-result" style="display:none"></div>
+  </section>
+
+  <!-- ==================== PYQ ==================== -->
+  <section class="page" id="page-pyq">
+    <div class="page-header">
+      <span class="eyebrow">{ PREVIOUS YEAR QUESTIONS }<span class="eyebrow-cursor">_</span></span>
+      <h1>PYQ Bank &amp; Model Answers</h1>
+      <p>Try solving with the Hint first, then reveal the full RGPV scoring Model Answer.</p>
+    </div>
+    <div class="subject-tabs" id="pyq-subject-tabs"></div>
+    <div id="pyq-list"></div>
+  </section>
+
+  <!-- ==================== TRICKS ==================== -->
+  <section class="page" id="page-tricks">
+    <div class="page-header">
+      <span class="eyebrow">{ MNEMONICS &amp; SHORTCUTS }<span class="eyebrow-cursor">_</span></span>
+      <h1>Memory Tricks</h1>
+      <p>Fast mental hooks to recall formulas, protocols, normal forms, and flags under exam pressure.</p>
+    </div>
+    <div class="subject-tabs" id="tricks-subject-tabs"></div>
+    <div class="tricks-grid" id="tricks-grid"></div>
+  </section>
+
+  <!-- ==================== ANSWER VERIFIER ==================== -->
+  <section class="page" id="page-verifier">
+    <div class="page-header">
+      <span class="eyebrow">{ SELF-RECHECK &amp; REASSURANCE LAB }<span class="eyebrow-cursor">_</span></span>
+      <h1>Answer Rechecker</h1>
+      <p>Verify DFA traces, CNF/GNF rules, DBMS closures &amp; serializability, RSA math, chmod &amp; CSS box model.</p>
+    </div>
+    <div class="subject-tabs" id="verifier-subject-tabs"></div>
+    <div id="verifier-workspace"></div>
+  </section>
+
+  <!-- ==================== CODE PLAYGROUND ==================== -->
+  <section class="page" id="page-playground">
+    <div class="page-header">
+      <span class="eyebrow">{ INTERACTIVE SANDBOX }<span class="eyebrow-cursor">_</span></span>
+      <h1>IWT &amp; Linux Code Lab</h1>
+      <p>Test live HTML/CSS/JavaScript or execute Linux commands &amp; bash scripts offline.</p>
+    </div>
+
+    <div class="subject-tabs" id="pg-mode-tabs">
+      <button class="subject-tab active" data-pg="iwt" onclick="switchPlaygroundTab('iwt')">🌐 IWT Web Sandbox</button>
+      <button class="subject-tab" data-pg="linux" onclick="switchPlaygroundTab('linux')">🐧 Linux Terminal &amp; Bash Lab</button>
+    </div>
+
+    <div id="pg-iwt-panel">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        <button class="btn btn-ash" onclick="loadIWTPreset('form')">📋 Form + JS Validation</button>
+        <button class="btn btn-ash" onclick="loadIWTPreset('boxmodel')">📦 CSS Box Model + Flex</button>
+        <button class="btn btn-ash" onclick="loadIWTPreset('dom')">⚡ JS DOM Demo</button>
+        <button class="btn btn-bone" onclick="runIWTPlayground()">▶ Run Code</button>
+      </div>
+      <div class="pg-split">
+        <div class="pg-editors">
+          <div>
+            <label class="v-label">HTML</label>
+            <textarea id="pg-html" class="pg-textarea" oninput="runIWTPlayground()"></textarea>
+          </div>
+          <div>
+            <label class="v-label">CSS</label>
+            <textarea id="pg-css" class="pg-textarea" oninput="runIWTPlayground()"></textarea>
+          </div>
+          <div>
+            <label class="v-label">JavaScript</label>
+            <textarea id="pg-js" class="pg-textarea" oninput="runIWTPlayground()"></textarea>
+          </div>
+        </div>
+        <div class="pg-preview-box">
+          <iframe id="pg-preview" class="pg-preview-frame" sandbox="allow-scripts"></iframe>
+          <div id="pg-console" class="pg-console">Ready</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pg-linux-panel" style="display:none">
+      <div class="terminal-box">
+        <div class="terminal-bar">
+          <span>{ VIRTUAL BASH SHELL } — try: ls -la, cat students.txt | grep CSE, wc -l notes.txt, chmod 755 notes.txt</span>
+          <button class="chip" onclick="runLinuxCmd('clear')">Clear</button>
+        </div>
+        <div class="terminal-output" id="term-output">
+          <div class="term-res">Welcome to RGPV Linux Lab Simulator! Type 'help' to see available commands.</div>
+        </div>
+        <div class="terminal-input-row">
+          <span class="term-prompt">$</span>
+          <input type="text" id="term-input" placeholder="Type Linux command and press Enter…" onkeydown="if(event.key==='Enter') runLinuxCmd()">
+          <button class="btn btn-bone" style="padding:6px 14px" onclick="runLinuxCmd()">Run</button>
+        </div>
+      </div>
+
+      <div class="verifier-card" style="margin-top:20px">
+        <h3>RGPV Shell Script Lab Runner</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+          <button class="btn btn-ash" onclick="loadLinuxScript('prime')">Prime Number</button>
+          <button class="btn btn-ash" onclick="loadLinuxScript('factorial')">Factorial</button>
+          <button class="btn btn-ash" onclick="loadLinuxScript('fibonacci')">Fibonacci</button>
+          <button class="btn btn-ash" onclick="loadLinuxScript('wcfile')">Count Lines/Words</button>
+        </div>
+        <div class="pg-split">
+          <div>
+            <label class="v-label">Shell Script (.sh)</label>
+            <textarea id="bash-code" class="pg-textarea" style="min-height:190px"></textarea>
+          </div>
+          <div>
+            <label class="v-label">Input Value (for <code>read</code>)</label>
+            <div style="display:flex;gap:8px;margin-bottom:10px">
+              <input id="bash-input" class="v-input" value="17">
+              <button class="btn btn-bone" onclick="runBashPreset()">▶ Run Script</button>
+            </div>
+            <label class="v-label">Script Output</label>
+            <pre id="bash-output" class="v-trace" style="min-height:130px"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TIMER ==================== -->
+  <section class="page" id="page-timer">
+    <div class="page-header">
+      <span class="eyebrow">{ DEEP FOCUS CYCLES }<span class="eyebrow-cursor">_</span></span>
+      <h1>Pomodoro Timer</h1>
+      <p>Structured focus blocks with timed breaks for sustained exam prep.</p>
+    </div>
+
+    <div class="timer-container">
+      <div class="timer-tabs">
+        <button class="timer-tab active" data-timer="focus" onclick="setTimerMode('focus')">🎯 Focus (25m)</button>
+        <button class="timer-tab" data-timer="short" onclick="setTimerMode('short')">☕ Short (5m)</button>
+        <button class="timer-tab" data-timer="long" onclick="setTimerMode('long')">🛌 Long (15m)</button>
+      </div>
+
+      <div class="timer-ring">
+        <svg width="220" height="220" viewBox="0 0 220 220">
+          <circle class="ring-bg" cx="110" cy="110" r="90"/>
+          <circle class="ring-fill" id="ring-fill" cx="110" cy="110" r="90"/>
+        </svg>
+        <div class="timer-time-inside">
+          <div class="timer-time" id="timer-time-display">25:00</div>
+          <div class="timer-sublabel">minutes</div>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button class="btn btn-ash" onclick="stopTimer()">⏹ Reset</button>
+        <button class="btn btn-bone" id="timer-start-btn" onclick="startTimer()">▶ Start</button>
+        <button class="btn btn-ash" id="timer-pause-btn" style="display:none" onclick="pauseTimer()">⏸ Pause</button>
+      </div>
+
+      <div class="timer-task" style="margin-top:20px">
+        <input type="text" id="timer-task-input" placeholder="What are you studying? (e.g. DBMS BCNF)">
+      </div>
+
+      <div class="session-log" style="margin-top:20px">
+        <div class="section-title" style="margin-bottom:10px;font-size:16px">Recent Sessions</div>
+        <div id="session-log-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROGRESS ==================== -->
+  <section class="page" id="page-progress">
+    <div class="page-header">
+      <span class="eyebrow">{ SYLLABUS CHECKLIST }<span class="eyebrow-cursor">_</span></span>
+      <h1>Progress Tracker</h1>
+      <p>Check off core topics as you master them across all 5 subjects.</p>
+    </div>
+
+    <div class="overall-progress">
+      <div class="overall-progress-label">
+        <span>Overall Syllabus Readiness</span>
+        <span id="overall-done">0 of 44 topics done</span>
+      </div>
+      <div class="progress-bar" style="height:6px;margin-bottom:6px">
+        <div class="progress-fill" id="overall-bar" style="width:0%"></div>
+      </div>
+      <div style="font-size:12px;color:var(--pewter)"><span id="overall-pct">0%</span> complete</div>
+    </div>
+
+    <div id="progress-topic-list"></div>
+  </section>
+
+  <!-- ==================== ANALYTICS ==================== -->
+  <section class="page" id="page-analytics">
+    <div class="page-header">
+      <span class="eyebrow">{ PERFORMANCE &amp; BACKUP }<span class="eyebrow-cursor">_</span></span>
+      <h1>Analytics &amp; Weak Areas</h1>
+      <p>Spot weak subjects on the mastery radar and export/import JSON backups between PC and phone.</p>
+    </div>
+
+    <div class="analytics-grid">
+      <div class="analytics-card">
+        <h3>5-Subject Mastery Radar</h3>
+        <div class="radar-wrap">
+          <canvas id="radarCanvas" width="260" height="240"></canvas>
+        </div>
+      </div>
+
+      <div class="analytics-card">
+        <h3>Weak Areas &amp; Next Actions</h3>
+        <div id="weak-areas-list"></div>
+      </div>
+
+      <div class="analytics-card">
+        <h3>Topics Covered per Subject</h3>
+        <div class="bar-chart" id="analytics-bars"></div>
+      </div>
+
+      <div class="analytics-card">
+        <h3>Best Quiz Score per Subject</h3>
+        <div class="bar-chart" id="quiz-score-bars"></div>
+      </div>
+
+      <div class="analytics-card">
+        <h3>Summary &amp; Data Backup</h3>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:13px;color:var(--pewter)">Overall Completion</span>
+            <span style="font-weight:700" id="analytics-overall-pct">0%</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:13px;color:var(--pewter)">Study Sessions</span>
+            <span style="font-weight:700;color:var(--frost)" id="analytics-sessions">0</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:13px;color:var(--pewter)">Bookmarks</span>
+            <span style="font-weight:700;color:var(--amber)" id="analytics-bookmarks">0</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <button class="btn btn-bone" onclick="exportBackup()">⬇️ Export Backup</button>
+            <button class="btn btn-ash" onclick="document.getElementById('backup-file-input').click()">⬆️ Import Backup</button>
+            <input type="file" id="backup-file-input" accept=".json" style="display:none" onchange="importBackup(this.files[0])">
+          </div>
+        </div>
+      </div>
+
+      <div class="analytics-card">
+        <h3>Recent Study Sessions</h3>
+        <div id="session-log-analytics"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PERSONAL NOTES ==================== -->
+  <section class="page" id="page-personal">
+    <div class="page-header">
+      <span class="eyebrow">{ PERSONAL SCRATCHPAD }<span class="eyebrow-cursor">_</span></span>
+      <h1>My Notes</h1>
+      <p>Draft and save custom formulas, mnemonics, or viva questions locally.</p>
+    </div>
+
+    <div class="notes-editor">
+      <input type="text" class="note-title-input" id="note-title-input" placeholder="Note title (e.g. TOC Arden's Theorem Steps)">
+      <textarea class="note-input" id="note-content-input" placeholder="Write your personal notes here…"></textarea>
+      <div>
+        <button class="btn btn-bone" onclick="saveNote()">💾 Save Note</button>
+      </div>
+    </div>
+
+    <div style="margin-top:28px">
+      <div class="section-title" style="margin-bottom:16px">Saved Notes</div>
+      <div class="saved-notes" id="saved-notes-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== BOOKMARKS ==================== -->
+  <section class="page" id="page-bookmarks">
+    <div class="page-header">
+      <span class="eyebrow">{ PINNED ITEMS }<span class="eyebrow-cursor">_</span></span>
+      <h1>Bookmarks</h1>
+      <p>Your pinned unit topics and PYQs for last-minute revision.</p>
+    </div>
+    <div class="bookmark-list" id="bookmark-list"></div>
+  </section>
+
+  <!-- ==================== COUNTDOWN ==================== -->
+  <section class="page" id="page-countdown">
+    <div class="page-header">
+      <span class="eyebrow">{ EXAM TARGET CLOCK }<span class="eyebrow-cursor">_</span></span>
+      <h1>Exam Countdown</h1>
+      <p>Stay focused with a live clock counting down to your RGPV exam paper.</p>
+    </div>
+
+    <div class="countdown-container">
+      <div class="countdown-setup">
+        <h3 style="margin-bottom:14px">Set Your Exam Date</h3>
+        <input type="text" id="exam-name-input" placeholder="Exam name (e.g. CS-501 TOC End Sem)">
+        <input type="date" id="exam-date-input">
+        <button class="btn btn-bone" style="width:100%" onclick="setExamDate()">⏳ Set Countdown</button>
+      </div>
+      <div class="countdown-display" id="countdown-display">
+        <div class="empty-state">
+          <div class="emoji">📅</div>
+          <h3>No exam date set</h3>
+          <p>Set your exam date above to start the countdown</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEARCH ==================== -->
+  <section class="page" id="page-search">
+    <div class="page-header">
+      <span class="eyebrow">{ GLOBAL INDEX }<span class="eyebrow-cursor">_</span></span>
+      <h1>Search Results</h1>
+    </div>
+    <div id="search-results-container">
+      <div class="empty-state">
+        <div class="emoji">🔍</div>
+        <h3>Start typing to search</h3>
+        <p>Search across 82 detailed note topics, flashcards, tricks &amp; 40 PYQs</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MOBILE BOTTOM BAR -->
+<nav class="mobile-bottom-nav" aria-label="Quick Mobile Navigation">
+  <button class="mobile-bottom-btn active" data-mnav="dashboard" onclick="navigate('dashboard')"><span>🏠</span><span>Home</span></button>
+  <button class="mobile-bottom-btn" data-mnav="notes" onclick="navigate('notes')"><span>📖</span><span>Notes</span></button>
+  <button class="mobile-bottom-btn" data-mnav="mindmaps" onclick="navigate('mindmaps')"><span>🗺️</span><span>Maps</span></button>
+  <button class="mobile-bottom-btn" data-mnav="verifier" onclick="navigate('verifier')"><span>🔍</span><span>Verify</span></button>
+  <button class="mobile-bottom-btn" data-mnav="quiz" onclick="navigate('quiz')"><span>🧪</span><span>Quiz</span></button>
+</nav>
+
+<script src="./data/content.js"></script>
+<script src="./data/notes/toc.js"></script>
+<script src="./data/notes/dbms.js"></script>
+<script src="./data/notes/cyber.js"></script>
+<script src="./data/notes/iwt.js"></script>
+<script src="./data/notes/linux.js"></script>
+<script src="./data/pyq_answers.js"></script>
+<script src="./js/mindmaps.js"></script>
+<script src="./js/verifiers.js"></script>
+<script src="./js/playground.js"></script>
+<script src="./js/app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+</script>
+
+</body>
+</html>

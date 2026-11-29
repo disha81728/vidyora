@@ -1,0 +1,23 @@
+{
+  "name": "RGPV Study App — 5th Sem",
+  "short_name": "RGPV Study",
+  "description": "Complete study toolkit for RGPV CSE 5th Semester — TOC, DBMS, Cyber Security, IWT, Linux",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050303",
+  "theme_color": "#050303",
+  "orientation": "any",
+  "scope": "./",
+  "lang": "en",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Quiz", "short_name": "Quiz", "description": "Take a quick quiz", "url": "./index.html#quiz", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Flashcards", "short_name": "Flash", "description": "Review flashcards", "url": "./index.html#flashcards", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Answer Verifier", "short_name": "Verify", "description": "Recheck exam answers", "url": "./index.html#verifier", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Timer", "short_name": "Timer", "description": "Start Pomodoro timer", "url": "./index.html#timer", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
